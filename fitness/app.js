@@ -11,7 +11,7 @@ let S = START(), tab = 'heute', step = 0, wahl = heute(), shopTage = 3, letzterT
 const KEY = 'fitdaheim';
 let ref = null, bereit = false, basis = 0, timer, schreibt = false, nochmal = false;
 const local = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set() { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch { return false; } } };
-const laden = o => { S = { ...START(), ...o }; };
+const laden = o => { S = { ...START(), ...JSON.parse(JSON.stringify(o)) }; };
 async function hoch() {
   if (!ref || !bereit) return;
   if (schreibt) { nochmal = true; return; }
